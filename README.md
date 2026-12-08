@@ -5,12 +5,18 @@ dark only. No build step, no framework — just an HTML file and a stylesheet.
 
 ## Use it
 
-Open `index.html`, or point your browser's homepage at it. On Brave the new-tab
-page can't be overridden natively, so I use the _Custom New Tab URL_ extension.
+**Standalone:** open `index.html`, or point your browser at it.
+
+**As a new-tab extension:** `brave://extensions` → Developer mode → Load
+unpacked → select the `vtab/` folder. Set `On startup` to _Open the New Tab
+page_ (or merge `local-setup.reg`) so startup and new tab both land on the
+start page. The `vtab/` folder is generated — reload the extension after
+`npm run build`.
 
 ## Edit your links
 
-Everything lives in the `CONFIG` block at the top of `index.html`:
+`index.html` is the single source of truth. Everything lives in the `CONFIG`
+block at the top:
 
 - `bookmarks` — the grid up top
 - `rows` — the middle nav (`AI` / `Tools` / `Guides` expand inline)
@@ -22,14 +28,17 @@ Icons are keys in the `ICONS` object further down. Grab a `<path>` from
 ## Fonts
 
 SF Pro, pulled from my [af](https://github.com/violhex/af) repo via jsDelivr.
-Swap the `fontBase` / `fonts` in `CONFIG` for whatever you want. If a font can't
-load it falls back to Inter.
+`CONFIG.fontBase` / `CONFIG.fonts` in `index.html` are the source; `npm run
+build` turns them into `@font-face` rules in `vtab/style.css`. The standalone
+page injects them at runtime. Fallback is Inter.
 
 ## Notes
 
-- Wallpaper is set with `--bg-image` near the top of `index.html`. The blur only
-  looks right over something dark, swap it for whatever.
+- Wallpaper is set with `--bg-image` in `index.html` (and generated into the
+  extension CSS). Swap it for whatever.
 - Icons are [Lucide](https://lucide.dev) (ISC). Rest is yours, do what you want.
+- Generated files (`dist/`, `vtab/vt.html`, `vtab/vt.js`, `vtab/style.css`) and
+  `local-setup.reg` are gitignored — only the sources are public.
 
 ## Commands
 
@@ -38,15 +47,6 @@ npm install
 npm run format
 npm run build
 npm run validate
+npm run icons
+npm run audit
 ```
-
-## CI
-
-GitHub Actions (`.github/workflows/ci.yml`) runs the build + validation + icon
-check + audit on every push and pull request. Local hooks are optional — CI is
-the gate.
-
-## Git
-
-The whole project lives in this repo. `dist/` is build output (ignored); the
-source of truth is `index.html` + `style.css`.

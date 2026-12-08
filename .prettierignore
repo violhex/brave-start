@@ -2,5 +2,8 @@ dist
 node_modules
 fonts
 private
+vtab/vt.html
+vtab/vt.js
+vtab/style.css
 *.min.css
 *.min.js
