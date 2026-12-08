@@ -1,13 +1,13 @@
-// Check every icon referenced in CONFIG exists in ICONS.
+// Check every icon referenced in CONFIG exists in ICONS (vtab/vt.js is the source).
 import { readFileSync } from "node:fs";
 
-const html = readFileSync("index.html", "utf8");
-const iStart = html.indexOf("const ICONS");
-const iconsBlock = html.slice(iStart, html.indexOf("};", iStart));
+const js = readFileSync("vtab/vt.js", "utf8");
+const iStart = js.indexOf("const ICONS");
+const iconsBlock = js.slice(iStart, js.indexOf("};", iStart));
 const keys = new Set([...iconsBlock.matchAll(/["']?([a-z0-9-]+)["']?\s*:/g)].map((m) => m[1]));
 
-const cStart = html.indexOf("const CONFIG");
-const configBlock = html.slice(cStart, html.indexOf("</script>", cStart));
+const cStart = js.indexOf("const CONFIG");
+const configBlock = js.slice(cStart, js.indexOf("};", cStart));
 const used = [...configBlock.matchAll(/icon:\s*"([a-z0-9-]*)"/g)].map((m) => m[1]);
 
 const missing = [...new Set(used.filter((u) => u && !keys.has(u)))];

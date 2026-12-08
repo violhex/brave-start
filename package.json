@@ -5,9 +5,9 @@
   "description": "A tiny glassy macOS-style start page for Brave.",
   "scripts": {
     "format": "prettier --write \"**/*.{html,css,js,json,md,yml,yaml}\"",
-    "build": "node scripts/build.mjs && node scripts/build-ext.mjs",
+    "build": "node scripts/build.mjs",
     "icons": "node scripts/check-config.mjs",
-    "validate": "html-validate index.html dist/index.html vtab/vt.html",
+    "validate": "html-validate vtab/vt.html dist/index.html",
     "audit": "npm audit"
   },
   "lint-staged": {

@@ -1,44 +1,30 @@
 # brave-start
 
-A little start page I use as my browser homepage. Glassy macOS look, one panel,
-dark only. No build step, no framework — just an HTML file and a stylesheet.
+A tiny glassy macOS-style start page for Brave. One folder, no framework.
 
 ## Use it
 
-**Standalone:** open `index.html`, or point your browser at it.
+`brave://extensions` → Developer mode → Load unpacked → select `vtab/`.
+Set _On startup_ to _Open the New Tab page_ (or merge `local-setup.reg`) so
+startup and new tab both land on the start page. Reload the extension after
+any change.
 
-**As a new-tab extension:** `brave://extensions` → Developer mode → Load
-unpacked → select the `vtab/` folder. Set `On startup` to _Open the New Tab
-page_ (or merge `local-setup.reg`) so startup and new tab both land on the
-start page. The `vtab/` folder is generated — reload the extension after
-`npm run build`.
+The standalone deploy is `npm run build` → `dist/` (gitignored).
 
-## Edit your links
+## Edit it
 
-`index.html` is the single source of truth. Everything lives in the `CONFIG`
-block at the top:
+Everything lives in `vtab/`:
 
-- `bookmarks` — the grid up top
-- `rows` — the middle nav (`AI` / `Tools` / `Guides` expand inline)
-- `quick` — the little text row at the bottom
+- `vt.js` — `CONFIG` (`bookmarks`, `rows`, `quick`), `ICONS`, and rendering.
+  This is where you edit links. Grab a `<path>` from [lucide.dev](https://lucide.dev)
+  and add it to `ICONS` with a new key.
+- `style.css` — the glass look and the `@font-face` rules (SF Pro from
+  [af](https://github.com/violhex/af) via jsDelivr). No JS font injection.
+- `vt.html` — markup only; loads `./style.css` and `./vt.js`.
+- `manifest.json` — extension settings and CSP.
 
-Icons are keys in the `ICONS` object further down. Grab a `<path>` from
-[lucide.dev](https://lucide.dev) and drop it in with a new key.
-
-## Fonts
-
-SF Pro, pulled from my [af](https://github.com/violhex/af) repo via jsDelivr.
-`CONFIG.fontBase` / `CONFIG.fonts` in `index.html` are the source; `npm run
-build` turns them into `@font-face` rules in `vtab/style.css`. The standalone
-page injects them at runtime. Fallback is Inter.
-
-## Notes
-
-- Wallpaper is set with `--bg-image` in `index.html` (and generated into the
-  extension CSS). Swap it for whatever.
-- Icons are [Lucide](https://lucide.dev) (ISC). Rest is yours, do what you want.
-- Generated files (`dist/`, `vtab/vt.html`, `vtab/vt.js`, `vtab/style.css`) and
-  `local-setup.reg` are gitignored — only the sources are public.
+Wallpaper is `--bg-image` in `style.css`. Icons are [Lucide](https://lucide.dev)
+(ISC). Rest is yours.
 
 ## Commands
 
