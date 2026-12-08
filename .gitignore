@@ -1,0 +1,12 @@
+# personal notes
+private/repo-notes.txt
+
+# build output (if you ever add a minify step)
+dist/
+
+# deps / tooling
+node_modules/
+
+# os cruft
+.DS_Store
+Thumbs.db

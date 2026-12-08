@@ -1,0 +1,24 @@
+{
+  "name": "brave-start",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny glassy macOS-style start page for Brave.",
+  "scripts": {
+    "format": "prettier --write \"**/*.{html,css,js,json,md,yml,yaml}\"",
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/check-config.mjs",
+    "validate": "html-validate index.html dist/index.html",
+    "audit": "npm audit"
+  },
+  "lint-staged": {
+    "*.{html,css,js,json,md,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "clean-css": "^5.0.0",
+    "html-minifier-terser": "^7.0.0",
+    "html-validate": "^11.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.6.2"
+  }
+}
