@@ -1,5 +1,6 @@
 // Build: minify vtab/ (the single source) into dist/ for a standalone deploy.
 import { minify } from "html-minifier-terser";
+import { minify as terserMinify } from "terser";
 import CleanCSS from "clean-css";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -26,9 +27,12 @@ const minResult = new CleanCSS({ minify: true }).minify(
 const css = typeof minResult.styles === "string" ? minResult.styles : minResult.styles?.[0];
 if (typeof css !== "string") throw new Error("clean-css did not return css");
 
+const jsResult = await terserMinify(readFileSync(join(source, "vt.js"), "utf8"));
+if (typeof jsResult.code !== "string") throw new Error("terser did not return code");
+
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "index.html"), html);
 writeFileSync(join(out, "style.css"), css);
-writeFileSync(join(out, "vt.js"), readFileSync(join(source, "vt.js"), "utf8"));
+writeFileSync(join(out, "vt.js"), jsResult.code);
 
 console.log("Built dist/index.html + dist/style.css + dist/vt.js from vtab/");
