@@ -7,7 +7,7 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://github.com https://*.githubusercontent.com"
   },
-  "chrome_settings_overrides": {
+  "chrome_url_overrides": {
     "newtab": "vt.html"
   }
 }
